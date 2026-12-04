@@ -626,7 +626,7 @@ def test_direct_agentic_dynamo_trace_rejects_replay_concurrency():
         / "pi_request_trace.jsonl.gz"
     )
 
-    with pytest.raises(Exception, match="not supported with replay_concurrency"):
+    with pytest.raises(Exception, match="does not support concurrency load"):
         run_trace_replay(
             trace_path,
             extra_engine_args=_vllm_args(),
@@ -917,8 +917,8 @@ def test_run_synthetic_trace_replay_rejects_online_session_accumulation():
 @pytest.mark.parametrize(
     ("input_tokens", "output_tokens", "expected_message"),
     [
-        (0, 2, "input_tokens must be at least 1"),
-        (2, 0, "output_tokens must be at least 1"),
+        (0, 2, "isl must be positive"),
+        (2, 0, "osl must be positive"),
     ],
 )
 def test_run_synthetic_trace_replay_workload_validates_zero_token_lengths(
